@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Para ti 🐶💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Quicksand&display=swap" rel="stylesheet">
+
+<style>
+body {
+    background-color:#2a1a22;
+    font-family: 'Quicksand', sans-serif;
+    margin: 0;
+    padding: 40px 15px;
+}
+
+
+#container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+
+#texto-container {
+    font-size: 20px;
+    color: #b67e90;
+    width: 90%;
+    max-width: 420px; 
+    line-height: 1.3;
+    text-align: center;
+    white-space: pre-line;
+    line-height: 1.3;
+
+}
+
+/* CURSOR */
+#cursor {
+    display: inline-block;
+    margin-left: 3px;
+    animation: blink 1s infinite;
+}
+
+@keyframes blink {
+    0%, 50%, 100% { opacity: 1; }
+    25%, 75% { opacity: 0; }
+}
+
+/* SNOOPY */
+#snoopy {
+    margin-top: 25px;
+    width: 130px;
+    opacity: 0;
+    transition: opacity 1.5s ease;
+}
+
+/* FLORES */
+.flor {
+    position: fixed;
+    top: -10px;
+    font-size: 18px;
+    animation: caer linear infinite;
+    pointer-events: none;
+    opacity: 0.8;
+    z-index: 9999;
+}
+
+@keyframes caer {
+    0% { transform: translateY(-10px) translateX(0); }
+    100% { transform: translateY(110vh) translateX(30px); }
+}
+</style>
+</head>
+
+<body>
+
+<div id="container">
+    <div id="texto-container">
+        <span id="carta"></span><span id="cursor">|</span>
+    </div>
+
+    <img id="snoopy" src="img/chibi.jpg">
+</div>
+
+<script>
+const texto = `Hola Mi Amor 💖...
+
+Solo quería dejarte algo que hice mientras estaba ocupado y tú puedas verlo cuando tengas tiempo...
+Porque la verdad… me nace pensarte más de lo que imaginas, me nace hacerte siempre detalles...
+
+Me gusta todo de ti, pero más cómo eres cuando ni siquiera te das cuenta…
+Tu forma de hablar, de reírte, de hacer bromas, de ver las cosas… tienes algo que no sé explicar, pero me gusta… y me gusta mucho.
+
+Y no sé si te lo digo suficiente, pero contigo todo se siente distinto… más ligero, más bonito, más real… se siente como estar en casa.
+
+A veces el día puede ser un poco caótico… pero ojalá tengas un momentito para ti, para desconectarte tantito y sentirte tranquila, aunque sea por ratitos...
+
+Y sobre nosotros…
+quiero decirte de esta manera que claro que quiero ir a bailar contigo… quiero ir de fiesta contigo… yo quiero esos momentos contigo…
+porque más allá de cualquier plan… lo que me importa es estar contigo…
+y seguir descubriéndonos más y más... 💕`;
+
+const carta = document.getElementById("carta");
+const snoopy = document.getElementById("snoopy");
+const cursor = document.getElementById("cursor");
+
+let i = 0;
+
+function escribir() {
+    if (i < texto.length) {
+        carta.textContent += texto.charAt(i);
+        i++;
+
+        let velocidad = 60 + Math.random() * 90;
+
+        if (texto.charAt(i-1) === "." || texto.charAt(i-1) === "\n") {
+            velocidad += 350;
+        }
+
+        setTimeout(escribir, velocidad);
+    } else {
+        snoopy.style.opacity = "1";
+        cursor.style.opacity = "0.5";
+    }
+}
+
+escribir();
+
+/* FLORECITAS */
+function crearFlor() {
+    const flor = document.createElement("div");
+    flor.classList.add("flor");
+
+    const flores = ["🌸","🌷","🌹","💮","🌺"];
+    flor.innerHTML = flores[Math.floor(Math.random() * flores.length)];
+
+    flor.style.left = Math.random() * window.innerWidth + "px";
+    flor.style.animationDuration = (6 + Math.random() * 5) + "s";
+    flor.style.fontSize = (14 + Math.random() * 10) + "px";
+
+    document.body.appendChild(flor);
+
+    setTimeout(() => {
+        flor.remove();
+    }, 10000);
+}
+
+setInterval(crearFlor, 600);
+</script>
+
+</body>
+</html>
